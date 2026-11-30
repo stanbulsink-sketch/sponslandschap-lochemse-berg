@@ -121,16 +121,6 @@ function zetAchtergrond(naam) {
   if (radio) radio.checked = true;
 }
 
-function rendeerHoofdstukken() {
-  const lijst = document.getElementById('hoofdstukkenlijst');
-  lijst.innerHTML = '';
-  for (const hoofdstuk of App.kaartData.hoofdstukken) {
-    const item = document.createElement('li');
-    item.textContent = hoofdstuk.titel || '(naamloos hoofdstuk)';
-    lijst.appendChild(item);
-  }
-}
-
 async function start() {
   await laadKaartData();
   toonStatus();
@@ -141,7 +131,6 @@ async function start() {
   });
 
   zetAchtergrond(App.kaartData.ondergrond.actief);
-  rendeerHoofdstukken();
 
   document.querySelectorAll('input[name="ondergrond"]').forEach((radio) => {
     radio.addEventListener('change', (e) => {
@@ -159,6 +148,8 @@ async function start() {
 
   App.infopaneel.init();
   App.lagen.init();
+  App.hoofdstukken.init();
+  App.presentatie.init();
   if (App.bewerkbaar) App.kaartenInvoegen.init();
 }
 

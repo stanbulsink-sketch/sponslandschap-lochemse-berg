@@ -918,3 +918,163 @@ a:focus-visible {
   margin-bottom: 0.3rem;
   border: 1px solid var(--rand);
 }
+
+/* --- Hoofdstukken --- */
+
+#hoofdstukkenlijst {
+  list-style: none;
+  margin: 0 0 0.6rem;
+  padding: 0;
+}
+
+.hoofdstuk-rij {
+  background: var(--steunkleur);
+  border-radius: 6px;
+  margin-bottom: 0.4rem;
+}
+
+.hoofdstuk-rij.sleep-doel {
+  outline: 2px dashed var(--accent);
+}
+
+.hoofdstuk-rij-kop {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.6rem 0.7rem;
+  cursor: pointer;
+}
+
+.hoofdstuk-titel {
+  flex-grow: 1;
+  font-size: 15px;
+}
+
+.hoofdstuk-editor {
+  padding: 0 0.7rem 0.8rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.hoofdstuk-editor .stijl-veld {
+  margin-bottom: 0;
+}
+
+.hoofdstuk-status {
+  font-size: 13px;
+  color: #555;
+  margin: 0;
+}
+
+/* --- Presentatiemodus --- */
+
+body.presentatie-actief #kopbalk,
+body.presentatie-actief #zijpaneel,
+body.presentatie-actief #infopaneel {
+  display: none;
+}
+
+.presentatie-overlay[hidden] {
+  display: none;
+}
+
+.presentatie-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 3000;
+  pointer-events: none;
+}
+
+.presentatie-sluiten {
+  position: fixed;
+  top: 1.2rem;
+  right: 1.2rem;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(18, 52, 48, 0.85);
+  color: #fff;
+  font-size: 24px;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.presentatie-pijl {
+  position: fixed;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(18, 52, 48, 0.75);
+  color: #fff;
+  font-size: 32px;
+  line-height: 1;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.presentatie-pijl:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.presentatie-pijl-links {
+  left: 1.5rem;
+}
+
+.presentatie-pijl-rechts {
+  right: 1.5rem;
+}
+
+.presentatie-paneel {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(18, 52, 48, 0.92);
+  color: var(--tekst-licht);
+  padding: 1.5rem min(6rem, 10vw);
+  pointer-events: auto;
+  max-height: 45vh;
+  overflow-y: auto;
+}
+
+.presentatie-voortgang {
+  font-size: 15px;
+  opacity: 0.8;
+  margin-bottom: 0.3rem;
+}
+
+#presentatie-titel {
+  font-size: 36px;
+  margin: 0 0 0.6rem;
+}
+
+.presentatie-tekst {
+  font-size: 20px;
+  line-height: 1.5;
+}
+
+@media (max-width: 760px) {
+  .presentatie-pijl {
+    width: 44px;
+    height: 44px;
+    font-size: 24px;
+  }
+
+  #presentatie-titel {
+    font-size: 26px;
+  }
+
+  .presentatie-tekst {
+    font-size: 17px;
+  }
+
+  .presentatie-paneel {
+    padding: 1rem 1.5rem;
+  }
+}

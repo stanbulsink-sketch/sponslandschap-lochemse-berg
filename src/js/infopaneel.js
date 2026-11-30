@@ -135,44 +135,17 @@
     App.slaOp();
   }
 
-  // --- Afbeeldingen: client-side verkleinen en naar de server sturen ---
-
-  function verwerkAfbeelding(bestand) {
-    return new Promise((resolve, reject) => {
-      const lezer = new FileReader();
-      lezer.onerror = reject;
-      lezer.onload = () => {
-        const img = new Image();
-        img.onload = () => {
-          if (img.width <= 1600) { resolve(lezer.result); return; }
-          const schaal = 1600 / img.width;
-          const canvas = document.createElement('canvas');
-          canvas.width = 1600;
-          canvas.height = Math.round(img.height * schaal);
-          canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
-          resolve(canvas.toDataURL('image/jpeg', 0.85));
-        };
-        img.onerror = reject;
-        img.src = lezer.result;
-      };
-      lezer.readAsDataURL(bestand);
-    });
-  }
+  // --- Afbeeldingen: client-side verkleinen (hulp.js) en naar de server sturen ---
 
   async function voegAfbeeldingenToe(bestanden) {
     if (!huidigeFeature) return;
     for (const bestand of bestanden) {
       if (!bestand.type.startsWith('image/')) continue;
       try {
-        const dataUrl = await verwerkAfbeelding(bestand);
-        const respons = await fetch('/api/media', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ bestandsnaam: bestand.name, dataUrl })
-        });
-        const resultaat = await respons.json();
-        if (resultaat.pad) {
-          huidigeFeature.properties.afbeeldingen.push({ pad: resultaat.pad, onderschrift: '' });
+        const dataUrl = await verkleinAfbeeldingNaarDataUrl(bestand);
+        const pad = await uploadNaarMedia(dataUrl, bestand.name);
+        if (pad) {
+          huidigeFeature.properties.afbeeldingen.push({ pad, onderschrift: '' });
           verversAfbeeldingenLijst();
           App.slaOp();
         }

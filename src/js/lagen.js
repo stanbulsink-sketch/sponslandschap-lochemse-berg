@@ -577,6 +577,34 @@
     verversLegenda();
   }
 
+  // --- Zichtbaarheid tijdelijk wijzigen (voor hoofdstukken/presentatie) ---
+  // Zet alleen de opgegeven lagen aan; de rest uit. Wijzigt wel laag.zichtbaar (zodat
+  // lagenpaneel/legenda kloppen), maar slaat NIETS op: zie hoofdstukken.js/presentatie.js,
+  // die de oorspronkelijke stand bij het afsluiten weer terugzetten.
+  function pasZichtbaarheidToe(laagIds) {
+    for (const laag of App.kaartData.lagen) {
+      laag.zichtbaar = laagIds.includes(laag.id);
+      if (laag.zichtbaar) renderLaag(laag.id);
+      else if (leafletLagen[laag.id]) App.kaart.removeLayer(leafletLagen[laag.id]);
+    }
+    ververs();
+  }
+
+  function kopieerZichtbaarheid() {
+    return App.kaartData.lagen.map((l) => ({ id: l.id, zichtbaar: l.zichtbaar }));
+  }
+
+  function zetZichtbaarheidTerug(snapshot) {
+    for (const { id, zichtbaar } of snapshot) {
+      const laag = vind(id);
+      if (!laag) continue;
+      laag.zichtbaar = zichtbaar;
+      if (laag.zichtbaar) renderLaag(laag.id);
+      else if (leafletLagen[laag.id]) App.kaart.removeLayer(leafletLagen[laag.id]);
+    }
+    ververs();
+  }
+
   // --- Ongedaan maken / opnieuw (Ctrl+Z / Ctrl+Y) ---
   let historieStack = [];
   let historieIndex = -1;
@@ -695,6 +723,7 @@
   App.lagen = {
     init, renderLaag, renderAlles, nieuweLaag, verwijderLaag, ververs, verversLegenda, ongedaanMaken, opnieuw,
     nieuweLaagMetFeatures, nieuweRasterLaag, werkRasterPlaatsingBij,
+    pasZichtbaarheidToe, kopieerZichtbaarheid, zetZichtbaarheidTerug,
     vind, pushSnapshot
   };
 })();
