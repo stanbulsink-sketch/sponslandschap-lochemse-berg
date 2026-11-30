@@ -173,7 +173,10 @@
       if (ext === 'geojson' || ext === 'json') return await verwerkGeoJSON(bestand);
       if (ext === 'kml') return await verwerkKmlOfGpx(bestand, false);
       if (ext === 'gpx') return await verwerkKmlOfGpx(bestand, true);
-      if (ext === 'zip') return await verwerkShapefile(bestand);
+      if (ext === 'zip') {
+        if (await App.pakket.isPakketZip(bestand)) return await App.pakket.importeerPakket(bestand);
+        return await verwerkShapefile(bestand);
+      }
       if (ext === 'csv') return await verwerkCsv(bestand);
       if (['png', 'jpg', 'jpeg'].includes(ext)) return await verwerkAfbeelding(bestand, alleBestanden);
       if (ext === 'pdf') return await verwerkPdf(bestand);

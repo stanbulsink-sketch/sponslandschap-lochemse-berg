@@ -61,6 +61,12 @@
         <ol id="hoofdstukkenlijst"></ol>
         <button type="button" id="hoofdstuk-toevoegen-knop" class="knop-klein knop-breed alleen-bewerkmodus">+ Hoofdstuk</button>
       </section>
+
+      <section id="samenwerkenpaneel" class="alleen-bewerkmodus">
+        <h2>Samenwerken</h2>
+        <button type="button" id="pakket-exporteren-knop" class="knop-klein knop-breed">Pakket exporteren (.zip)</button>
+        <p class="placeholder-tekst">Stuur dit zip-bestand naar een groepsgenoot; die sleept het weer op de kaart om de lagen en hoofdstukken erbij te krijgen.</p>
+      </section>
     </aside>
 
     <div id="kaart"></div>
@@ -142,6 +148,7 @@
   <script src="vendor/geoman/leaflet-geoman.js"></script>
   <script src="vendor/proj4/proj4.js"></script>
   <script src="vendor/shpjs/shp.js"></script>
+  <script src="vendor/jszip/jszip.js"></script>
   <script>window.App = {};</script>
   <script src="src/js/hulp.js"></script>
   <script src="src/js/stijl.js"></script>
@@ -154,6 +161,10 @@
   <script src="src/js/pdf-plaatsen.js"></script>
   <script src="src/js/hoofdstukken.js"></script>
   <script src="src/js/presentatie.js"></script>
+  <script src="src/js/pakket.js"></script>
+  <script src="src/js/meten.js"></script>
+  <script src="src/js/muiscoordinaten.js"></script>
+  <script src="src/js/zoeken.js"></script>
   <script src="src/js/app.js"></script>
 </body>
 </html>

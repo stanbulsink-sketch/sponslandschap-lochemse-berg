@@ -65,6 +65,17 @@ if (fs.existsSync(shpBron)) {
   console.warn('shpjs niet gevonden in node_modules, vendor-kopie overgeslagen.');
 }
 
+// JSZip (pakketten exporteren/importeren en de knop Downloads)
+const jszipBron = path.join(wortel, 'node_modules', 'jszip', 'dist', 'jszip.js');
+const jszipDoel = path.join(wortel, 'vendor', 'jszip');
+if (fs.existsSync(jszipBron)) {
+  fs.mkdirSync(jszipDoel, { recursive: true });
+  fs.copyFileSync(jszipBron, path.join(jszipDoel, 'jszip.js'));
+  console.log('JSZip gekopieerd naar vendor/jszip/.');
+} else {
+  console.warn('JSZip niet gevonden in node_modules, vendor-kopie overgeslagen.');
+}
+
 // pdf.js (PDF-pagina's omzetten naar afbeelding). Dit zijn ES-modules en worden
 // daarom pas geladen op het moment dat iemand echt een PDF toevoegt (zie pdf-plaatsen.js);
 // dat werkt via de bewerkserver en de gepubliceerde website, maar niet bij het losse

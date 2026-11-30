@@ -169,7 +169,13 @@ async function start() {
   App.lagen.init();
   App.hoofdstukken.init();
   App.presentatie.init();
-  if (App.bewerkbaar) App.kaartenInvoegen.init();
+  App.meten.init();
+  App.muiscoordinaten.init();
+  App.zoeken.init();
+  if (App.bewerkbaar) {
+    App.kaartenInvoegen.init();
+    App.pakket.init();
+  }
 }
 
 start();

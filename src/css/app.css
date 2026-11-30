@@ -663,8 +663,26 @@ a:focus-visible {
     z-index: 1500;
   }
 
+  #kopbalk {
+    flex-wrap: wrap;
+    height: auto;
+    row-gap: 0.4rem;
+    padding: 0.5rem 0.8rem;
+  }
+
   #kopbalk h1 {
-    font-size: 20px;
+    font-size: 17px;
+    flex-basis: 100%;
+  }
+
+  #kopbalk-knoppen {
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  #kopbalk-knoppen .knop {
+    font-size: 14px;
+    padding: 0.35rem 0.6rem;
   }
 }
 
@@ -975,6 +993,15 @@ body.presentatie-actief #infopaneel {
   display: none;
 }
 
+body.presentatie-actief #inhoud,
+body.presentatie-actief #kaart {
+  height: 100vh;
+}
+
+body.presentatie-actief .legenda {
+  display: none;
+}
+
 .presentatie-overlay[hidden] {
   display: none;
 }
@@ -1096,4 +1123,124 @@ body.presentatie-actief #infopaneel {
 
 body.presentatie-actief .offline-melding {
   display: none;
+}
+
+/* --- Meten --- */
+
+.meten-controls a {
+  width: 30px;
+  height: 30px;
+  line-height: 30px;
+  display: block;
+  text-align: center;
+  font-size: 16px;
+  background: #fff;
+  color: var(--tekst);
+  text-decoration: none;
+}
+
+.meten-controls a:hover {
+  background: var(--steunkleur);
+}
+
+.meten-knop.actief {
+  background: var(--accent) !important;
+}
+
+.leaflet-container.meten-cursor,
+.meten-cursor .leaflet-interactive {
+  cursor: crosshair !important;
+}
+
+.meten-label {
+  background: #fff;
+  border: 1px solid var(--rand);
+  border-radius: 4px;
+  padding: 0.15rem 0.4rem;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--hoofdkleur-donker);
+  white-space: nowrap;
+  width: auto !important;
+  height: auto !important;
+  transform: translate(10px, -10px);
+}
+
+.meten-label-definitief {
+  background: var(--hoofdkleur);
+  color: var(--tekst-licht);
+  border-color: var(--hoofdkleur-donker);
+}
+
+/* --- Muiscoördinaten --- */
+
+.muiscoordinaten {
+  background: rgba(255, 255, 255, 0.9);
+  padding: 0.3rem 0.6rem;
+  border-radius: 4px;
+  font-size: 13px;
+  color: var(--tekst);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+}
+
+/* --- Zoeken --- */
+
+.zoekbalk {
+  position: relative;
+  width: 260px;
+}
+
+.zoekbalk input {
+  width: 100%;
+  font-size: 15px;
+  padding: 0.5rem 0.6rem;
+  border: 1px solid var(--rand);
+  border-radius: 6px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+}
+
+.zoekbalk ul {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  margin: 0.2rem 0 0;
+  padding: 0;
+  list-style: none;
+  background: #fff;
+  border-radius: 6px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  max-height: 260px;
+  overflow-y: auto;
+}
+
+.zoekbalk li {
+  padding: 0.5rem 0.7rem;
+  font-size: 14px;
+  cursor: pointer;
+  border-bottom: 1px solid var(--steunkleur);
+}
+
+.zoekbalk li:last-child {
+  border-bottom: none;
+}
+
+.zoekbalk li:hover {
+  background: var(--steunkleur);
+}
+
+.zoekbalk li.zoek-leeg {
+  color: #888;
+  cursor: default;
+  font-style: italic;
+}
+
+@media (max-width: 760px) {
+  .zoekbalk {
+    width: 180px;
+  }
+
+  .muiscoordinaten {
+    display: none;
+  }
 }
