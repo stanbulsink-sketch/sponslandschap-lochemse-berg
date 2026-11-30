@@ -76,6 +76,8 @@ function toonStatus() {
     bewerkChip.hidden = true;
     alleenLezenChip.hidden = false;
   }
+  // Tekenen en kaarten toevoegen kan alleen in bewerkmodus.
+  document.querySelectorAll('.alleen-bewerkmodus').forEach((el) => { el.hidden = !App.bewerkbaar; });
 }
 
 function toonOpslaanMelding() {
@@ -157,6 +159,7 @@ async function start() {
 
   App.infopaneel.init();
   App.lagen.init();
+  if (App.bewerkbaar) App.kaartenInvoegen.init();
 }
 
 start();

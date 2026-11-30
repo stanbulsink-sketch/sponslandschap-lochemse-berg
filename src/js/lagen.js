@@ -37,13 +37,61 @@
     return laag;
   }
 
+  // Maakt een nieuwe laag met al ingeladen vormen (bijv. uit een geïmporteerd bestand) en
+  // zoomt de kaart ernaartoe. Gebruikt door kaarten-invoegen.js.
+  function nieuweLaagMetFeatures(naam, groep, featureCollection) {
+    const laag = nieuweLaag(naam, groep);
+    laag.features = featureCollection;
+    renderLaag(laag.id);
+    ververs();
+    App.slaOp();
+    pushSnapshot();
+    const tijdelijkeLaag = L.geoJSON(featureCollection);
+    if (featureCollection.features.length) App.kaart.fitBounds(tijdelijkeLaag.getBounds().pad(0.15));
+    return laag;
+  }
+
+  // Maakt een nieuwe rasterlaag (geplaatste afbeelding/PDF-pagina). `raster` bevat
+  // { pad, breedtePx, hoogtePx, hoekpunten }, zie georeferentie.js.
+  function nieuweRasterLaag(naam, groep, raster) {
+    const laag = {
+      id: genereerId('laag'),
+      naam: naam || 'Geplaatste afbeelding',
+      groep: groep || 'Ondergrond',
+      zichtbaar: true,
+      transparantie: 1,
+      type: 'raster',
+      bron: '',
+      raster
+    };
+    App.kaartData.lagen.push(laag);
+    renderLaag(laag.id);
+    ververs();
+    App.slaOp();
+    pushSnapshot();
+    const hoeken = [raster.hoekpunten.linksboven, raster.hoekpunten.rechtsboven, raster.hoekpunten.linksonder];
+    App.kaart.fitBounds(L.latLngBounds(hoeken).pad(0.15));
+    return laag;
+  }
+
+  // Werkt de plaatsing (hoekpunten) van een bestaande rasterlaag bij, bijv. na het
+  // opnieuw plaatsen via georeferentie.js.
+  function werkRasterPlaatsingBij(laagId, hoekpunten) {
+    const laag = vind(laagId);
+    if (!laag || laag.type !== 'raster') return;
+    laag.raster.hoekpunten = hoekpunten;
+    if (leafletLagen[laagId]) leafletLagen[laagId].setHoekpunten(hoekpunten);
+    App.slaOp();
+    pushSnapshot();
+  }
+
   function verwijderLaag(laagId) {
     const laag = vind(laagId);
     if (!laag) return;
-    const aantal = laag.features.features.length;
+    const aantal = laag.type === 'raster' ? 0 : laag.features.features.length;
     const melding = aantal
       ? `Laag "${laag.naam}" en de ${aantal} vorm(en) erin verwijderen? Dit kan ongedaan gemaakt worden met Ctrl+Z.`
-      : `Lege laag "${laag.naam}" verwijderen?`;
+      : `Laag "${laag.naam}" verwijderen? Dit kan ongedaan gemaakt worden met Ctrl+Z.`;
     if (!confirm(melding)) return;
     if (leafletLagen[laagId]) {
       App.kaart.removeLayer(leafletLagen[laagId]);
@@ -51,7 +99,8 @@
     }
     App.kaartData.lagen = App.kaartData.lagen.filter((l) => l.id !== laagId);
     if (actieveLaagId === laagId) {
-      actieveLaagId = App.kaartData.lagen.length ? App.kaartData.lagen[0].id : null;
+      const over = tekenbareLagen();
+      actieveLaagId = over.length ? over[0].id : null;
     }
     ververs();
     App.slaOp();
@@ -119,6 +168,14 @@
       App.kaart.removeLayer(leafletLagen[laagId]);
       delete leafletLagen[laagId];
     }
+
+    if (laag.type === 'raster') {
+      const rasterLaag = new GeoreferentieLaag(laag.raster.pad, laag.raster.hoekpunten, { opacity: laag.transparantie });
+      leafletLagen[laagId] = rasterLaag;
+      if (laag.zichtbaar) rasterLaag.addTo(App.kaart);
+      return;
+    }
+
     const groep = L.geoJSON(laag.features, {
       pointToLayer: (feature, latlng) => {
         if (laag.stijl.puntvorm === 'cirkel') {
@@ -148,7 +205,7 @@
         if (App.bewerkbaar) {
           koppelBewerkEvents(layer, laagId);
           layer.on('click', (e) => {
-            if (isGeomanActief()) return;
+            if (isGeomanActief() || App.paspuntenActief) return;
             L.DomEvent.stopPropagation(e);
             App.infopaneel.open(feature, laagId);
           });
@@ -167,12 +224,17 @@
 
   // --- Lagenpaneel ---
 
+  function tekenbareLagen() {
+    return App.kaartData.lagen.filter((l) => l.type !== 'raster');
+  }
+
   function verversTekenlaagSelect() {
     if (!App.bewerkbaar) return;
     const select = document.getElementById('tekenlaag-select');
     const huidige = actieveLaagId;
+    const lagen = tekenbareLagen();
     select.innerHTML = '';
-    for (const laag of App.kaartData.lagen) {
+    for (const laag of lagen) {
       const optie = document.createElement('option');
       optie.value = laag.id;
       optie.textContent = laag.naam;
@@ -183,10 +245,10 @@
     nieuweOptie.textContent = '+ Nieuwe laag…';
     select.appendChild(nieuweOptie);
 
-    if (huidige && vind(huidige)) {
+    if (huidige && lagen.find((l) => l.id === huidige)) {
       select.value = huidige;
-    } else if (App.kaartData.lagen.length) {
-      actieveLaagId = App.kaartData.lagen[0].id;
+    } else if (lagen.length) {
+      actieveLaagId = lagen[0].id;
       select.value = actieveLaagId;
     } else {
       select.value = '__nieuw__';
@@ -270,7 +332,8 @@
 
     const kleurbolletje = document.createElement('span');
     kleurbolletje.className = 'laag-kleurbolletje';
-    kleurbolletje.style.background = laag.stijl.kleur;
+    if (laag.type === 'raster') { kleurbolletje.textContent = '🖼'; kleurbolletje.classList.add('laag-kleurbolletje-raster'); }
+    else kleurbolletje.style.background = laag.stijl.kleur;
 
     const naam = document.createElement('span');
     naam.className = 'laag-naam';
@@ -385,6 +448,31 @@
     bronInvoer.addEventListener('change', () => { laag.bron = bronInvoer.value; App.slaOp(); });
     editor.appendChild(veldRij('Bron', bronInvoer));
 
+    const transparantieInvoer = document.createElement('input');
+    transparantieInvoer.type = 'range';
+    transparantieInvoer.min = '0';
+    transparantieInvoer.max = '100';
+    transparantieInvoer.value = Math.round(laag.transparantie * 100);
+    transparantieInvoer.addEventListener('input', () => {
+      laag.transparantie = Number(transparantieInvoer.value) / 100;
+      if (laag.type === 'raster' && leafletLagen[laag.id]) leafletLagen[laag.id].setOpacity(laag.transparantie);
+      else renderLaag(laag.id);
+      App.slaOp();
+    });
+    editor.appendChild(veldRij('Transparantie', transparantieInvoer));
+
+    if (laag.type === 'raster') {
+      const opnieuwPlaatsenKnop = document.createElement('button');
+      opnieuwPlaatsenKnop.type = 'button';
+      opnieuwPlaatsenKnop.className = 'knop-klein';
+      opnieuwPlaatsenKnop.textContent = 'Opnieuw plaatsen';
+      opnieuwPlaatsenKnop.addEventListener('click', () => {
+        App.georeferentie.bewerkBestaandeLaag(laag.id);
+      });
+      editor.appendChild(opnieuwPlaatsenKnop);
+      return editor;
+    }
+
     const kleurenRij = document.createElement('div');
     kleurenRij.className = 'kleuren-rij';
     for (const optie of KLEURENPALET) {
@@ -428,18 +516,6 @@
     });
     editor.appendChild(veldRij('Vlakken vullen', vullingVeld));
 
-    const transparantieInvoer = document.createElement('input');
-    transparantieInvoer.type = 'range';
-    transparantieInvoer.min = '0';
-    transparantieInvoer.max = '100';
-    transparantieInvoer.value = Math.round(laag.transparantie * 100);
-    transparantieInvoer.addEventListener('input', () => {
-      laag.transparantie = Number(transparantieInvoer.value) / 100;
-      renderLaag(laag.id);
-      App.slaOp();
-    });
-    editor.appendChild(veldRij('Transparantie', transparantieInvoer));
-
     const puntvormSelect = document.createElement('select');
     for (const vorm of PUNTVORMEN) {
       const optie = document.createElement('option');
@@ -479,7 +555,7 @@
 
   function verversLegenda() {
     if (legendaControl) { App.kaart.removeControl(legendaControl); legendaControl = null; }
-    const zichtbareLagen = App.kaartData.lagen.filter((l) => l.zichtbaar && l.features.features.length);
+    const zichtbareLagen = App.kaartData.lagen.filter((l) => l.type !== 'raster' && l.zichtbaar && l.features.features.length);
     if (!zichtbareLagen.length) return;
     legendaControl = L.control({ position: 'bottomright' });
     legendaControl.onAdd = function () {
@@ -557,7 +633,7 @@
     });
 
     App.kaart.on('pm:drawstart', (e) => {
-      if (!App.kaartData.lagen.length) {
+      if (!tekenbareLagen().length) {
         App.kaart.pm.disableDraw(e.shape);
         toonLaagModal((resultaat) => {
           if (resultaat) {
@@ -570,7 +646,8 @@
     });
 
     App.kaart.on('pm:create', (e) => {
-      const laagId = actieveLaagId && vind(actieveLaagId) ? actieveLaagId : (App.kaartData.lagen[0] && App.kaartData.lagen[0].id);
+      const tekenbaar = tekenbareLagen();
+      const laagId = actieveLaagId && vind(actieveLaagId) && vind(actieveLaagId).type !== 'raster' ? actieveLaagId : (tekenbaar[0] && tekenbaar[0].id);
       if (!laagId) { App.kaart.removeLayer(e.layer); return; }
       const laag = vind(laagId);
       const feature = e.layer.toGeoJSON();
@@ -615,5 +692,9 @@
     pushSnapshot();
   }
 
-  App.lagen = { init, renderLaag, renderAlles, nieuweLaag, verwijderLaag, ververs, verversLegenda, ongedaanMaken, opnieuw };
+  App.lagen = {
+    init, renderLaag, renderAlles, nieuweLaag, verwijderLaag, ververs, verversLegenda, ongedaanMaken, opnieuw,
+    nieuweLaagMetFeatures, nieuweRasterLaag, werkRasterPlaatsingBij,
+    vind, pushSnapshot
+  };
 })();

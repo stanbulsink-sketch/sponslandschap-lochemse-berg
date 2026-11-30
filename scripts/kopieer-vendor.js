@@ -42,3 +42,42 @@ if (fs.existsSync(geomanBron)) {
 } else {
   console.warn('Leaflet-Geoman niet gevonden in node_modules, vendor-kopie overgeslagen.');
 }
+
+// proj4 (omzetten tussen RD New en WGS84)
+const proj4Bron = path.join(wortel, 'node_modules', 'proj4', 'dist', 'proj4.js');
+const proj4Doel = path.join(wortel, 'vendor', 'proj4');
+if (fs.existsSync(proj4Bron)) {
+  fs.mkdirSync(proj4Doel, { recursive: true });
+  fs.copyFileSync(proj4Bron, path.join(proj4Doel, 'proj4.js'));
+  console.log('proj4 gekopieerd naar vendor/proj4/.');
+} else {
+  console.warn('proj4 niet gevonden in node_modules, vendor-kopie overgeslagen.');
+}
+
+// shpjs (Shapefile .zip inlezen)
+const shpBron = path.join(wortel, 'node_modules', 'shpjs', 'dist', 'shp.js');
+const shpDoel = path.join(wortel, 'vendor', 'shpjs');
+if (fs.existsSync(shpBron)) {
+  fs.mkdirSync(shpDoel, { recursive: true });
+  fs.copyFileSync(shpBron, path.join(shpDoel, 'shp.js'));
+  console.log('shpjs gekopieerd naar vendor/shpjs/.');
+} else {
+  console.warn('shpjs niet gevonden in node_modules, vendor-kopie overgeslagen.');
+}
+
+// pdf.js (PDF-pagina's omzetten naar afbeelding). Dit zijn ES-modules en worden
+// daarom pas geladen op het moment dat iemand echt een PDF toevoegt (zie pdf-plaatsen.js);
+// dat werkt via de bewerkserver en de gepubliceerde website, maar niet bij het losse
+// zip-bestand (file://), omdat Chrome modules dan blokkeert. Een oudere, niet-module
+// versie van pdf.js bevat een bekend lek (CVE/GHSA-wgrm-67xf-hhpq) en is daarom bewust
+// niet gebruikt.
+const pdfjsBron = path.join(wortel, 'node_modules', 'pdfjs-dist', 'build');
+const pdfjsDoel = path.join(wortel, 'vendor', 'pdfjs');
+if (fs.existsSync(pdfjsBron)) {
+  fs.mkdirSync(pdfjsDoel, { recursive: true });
+  fs.copyFileSync(path.join(pdfjsBron, 'pdf.min.mjs'), path.join(pdfjsDoel, 'pdf.min.mjs'));
+  fs.copyFileSync(path.join(pdfjsBron, 'pdf.worker.min.mjs'), path.join(pdfjsDoel, 'pdf.worker.min.mjs'));
+  console.log('pdf.js gekopieerd naar vendor/pdfjs/.');
+} else {
+  console.warn('pdf.js niet gevonden in node_modules, vendor-kopie overgeslagen.');
+}

@@ -667,3 +667,254 @@ a:focus-visible {
     font-size: 20px;
   }
 }
+
+/* --- Kaart toevoegen: knop en sleep-overlay --- */
+
+.knop-breed {
+  width: 100%;
+  margin-bottom: 0.3rem;
+}
+
+.laag-kleurbolletje-raster {
+  background: none !important;
+  font-size: 13px;
+  border-radius: 0;
+}
+
+.kaart-dropoverlay[hidden] {
+  display: none;
+}
+
+.kaart-dropoverlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(27, 75, 69, 0.85);
+  color: var(--tekst-licht);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  font-weight: 600;
+  z-index: 900;
+  pointer-events: none;
+  border: 4px dashed var(--accent);
+}
+
+#kaart {
+  position: relative;
+}
+
+.modal-breed {
+  width: 560px;
+  max-width: 90vw;
+}
+
+/* --- Georefereren: geplaatste afbeelding + bewerk-handvatten --- */
+
+.georef-afbeelding {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: 0 0;
+  pointer-events: none;
+}
+
+.georef-afbeelding.georef-bewerkbaar {
+  pointer-events: auto;
+  cursor: move;
+}
+
+.georef-handle {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  margin-left: -9px;
+  margin-top: -9px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 2px solid #fff;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+  z-index: 1000;
+  cursor: pointer;
+  touch-action: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 12px;
+}
+
+.georef-handle-hoek {
+  cursor: nwse-resize;
+}
+
+.georef-handle-draai {
+  background: var(--hoofdkleur);
+  cursor: grab;
+}
+
+.georef-handle-verplaats {
+  background: #fff;
+  color: var(--hoofdkleur);
+  border-color: var(--hoofdkleur);
+  cursor: move;
+  width: 26px;
+  height: 26px;
+  margin-left: -13px;
+  margin-top: -13px;
+}
+
+.georef-draailijn {
+  position: absolute;
+  height: 2px;
+  background: var(--hoofdkleur);
+  transform-origin: 0 0;
+  z-index: 999;
+  pointer-events: none;
+}
+
+.georef-werkbalk {
+  position: fixed;
+  left: 50%;
+  bottom: 1.5rem;
+  transform: translateX(-50%);
+  background: #fff;
+  border-radius: 8px;
+  padding: 0.8rem 1rem;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  z-index: 1100;
+}
+
+.georef-werkbalk-label {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--hoofdkleur-donker);
+}
+
+/* --- Paspunten --- */
+
+.paspunten-paneel {
+  position: fixed;
+  top: 80px;
+  right: 1rem;
+  width: 360px;
+  max-height: calc(100vh - 100px);
+  overflow-y: auto;
+  background: #fff;
+  border-radius: 8px;
+  padding: 1rem;
+  box-shadow: 0 2px 16px rgba(0, 0, 0, 0.35);
+  z-index: 1100;
+}
+
+.paspunten-paneel h2 {
+  margin: 0 0 0.5rem;
+  font-size: 20px;
+  color: var(--hoofdkleur);
+}
+
+.paspunten-uitleg {
+  font-size: 14px;
+  color: #555;
+}
+
+.paspunten-afbeelding-wrap {
+  position: relative;
+  margin-bottom: 0.6rem;
+}
+
+.paspunten-afbeelding {
+  width: 100%;
+  display: block;
+  cursor: crosshair;
+  border: 1px solid var(--rand);
+  border-radius: 4px;
+}
+
+.paspunten-marker {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  margin-left: -10px;
+  margin-top: -10px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.paspunten-kaartmarker {
+  background: var(--hoofdkleur);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #fff;
+}
+
+.paspunten-lijst {
+  list-style: none;
+  margin: 0 0 0.6rem;
+  padding: 0;
+  font-size: 13px;
+}
+
+.paspunten-lijst li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+  padding: 0.3rem 0;
+  border-bottom: 1px solid var(--rand);
+}
+
+.paspunten-status {
+  font-size: 13px;
+  color: #555;
+}
+
+/* --- PDF-paginakeuze --- */
+
+.pdf-paginas {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 0.6rem;
+  max-height: 60vh;
+  overflow-y: auto;
+  margin: 0.8rem 0;
+}
+
+.pdf-pagina-knop {
+  border: 1px solid var(--rand);
+  border-radius: 6px;
+  background: #fff;
+  padding: 0.4rem;
+  cursor: pointer;
+  text-align: center;
+  font-size: 13px;
+}
+
+.pdf-pagina-knop:hover {
+  border-color: var(--accent);
+}
+
+.pdf-pagina-knop img {
+  width: 100%;
+  display: block;
+  margin-bottom: 0.3rem;
+  border: 1px solid var(--rand);
+}

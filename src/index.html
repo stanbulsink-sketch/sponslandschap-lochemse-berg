@@ -42,8 +42,12 @@
 
         <div class="lagengroep" id="eigen-lagen-sectie">
           <h3>Eigen lagen</h3>
-          <label class="veld-label" for="tekenlaag-select">Tekenen in laag</label>
-          <select id="tekenlaag-select"></select>
+          <button type="button" id="kaart-toevoegen-knop" class="knop-klein knop-breed alleen-bewerkmodus">+ Kaart toevoegen</button>
+          <input type="file" id="kaart-toevoegen-invoer" multiple hidden
+                 accept=".geojson,.json,.kml,.gpx,.zip,.csv,.png,.jpg,.jpeg,.pgw,.jgw,.wld,.pdf,.gpkg,.xlsx,.xls,.tif,.tiff" />
+          <p class="placeholder-tekst alleen-bewerkmodus">Of sleep bestanden op de kaart.</p>
+          <label class="veld-label alleen-bewerkmodus" for="tekenlaag-select">Tekenen in laag</label>
+          <select id="tekenlaag-select" class="alleen-bewerkmodus"></select>
           <div id="eigen-lagen-lijst"></div>
         </div>
       </section>
@@ -55,6 +59,7 @@
     </aside>
 
     <div id="kaart"></div>
+    <div id="kaart-dropoverlay" class="kaart-dropoverlay" hidden>Zet hier bestanden neer om toe te voegen</div>
 
     <aside id="infopaneel" hidden>
       <div class="infopaneel-kop">
@@ -107,6 +112,8 @@
         <option value="Watersysteem"></option>
         <option value="Natuur"></option>
         <option value="Maatregelen"></option>
+        <option value="Ondergrond"></option>
+        <option value="Ingevoegd"></option>
       </datalist>
       <div class="modal-knoppen">
         <button type="button" id="laag-modal-annuleren" class="knop knop-licht">Annuleren</button>
@@ -117,11 +124,18 @@
 
   <script src="/vendor/leaflet/leaflet.js"></script>
   <script src="/vendor/geoman/leaflet-geoman.js"></script>
+  <script src="/vendor/proj4/proj4.js"></script>
+  <script src="/vendor/shpjs/shp.js"></script>
   <script>window.App = {};</script>
   <script src="/src/js/hulp.js"></script>
   <script src="/src/js/stijl.js"></script>
+  <script src="/src/js/coordinaten.js"></script>
+  <script src="/src/js/bestand-lezers.js"></script>
+  <script src="/src/js/georeferentie.js"></script>
   <script src="/src/js/lagen.js"></script>
   <script src="/src/js/infopaneel.js"></script>
+  <script src="/src/js/kaarten-invoegen.js"></script>
+  <script src="/src/js/pdf-plaatsen.js"></script>
   <script src="/src/js/app.js"></script>
 </body>
 </html>

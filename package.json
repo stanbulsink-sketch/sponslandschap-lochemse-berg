@@ -12,6 +12,9 @@
   },
   "devDependencies": {
     "@geoman-io/leaflet-geoman-free": "^2.20.8",
-    "leaflet": "^1.9.4"
+    "leaflet": "^1.9.4",
+    "pdfjs-dist": "^6.5.438",
+    "proj4": "^2.23.0",
+    "shpjs": "^6.2.0"
   }
 }
