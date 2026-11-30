@@ -11,6 +11,7 @@
     "express": "^4.19.2"
   },
   "devDependencies": {
+    "@geoman-io/leaflet-geoman-free": "^2.20.8",
     "leaflet": "^1.9.4"
   }
 }

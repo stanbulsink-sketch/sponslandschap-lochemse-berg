@@ -30,3 +30,15 @@ if (fs.existsSync(afbeeldingenMap)) {
 }
 
 console.log('Leaflet gekopieerd naar vendor/leaflet/.');
+
+// Leaflet-Geoman (tekenen en bewerken van vormen)
+const geomanBron = path.join(wortel, 'node_modules', '@geoman-io', 'leaflet-geoman-free', 'dist');
+const geomanDoel = path.join(wortel, 'vendor', 'geoman');
+if (fs.existsSync(geomanBron)) {
+  fs.mkdirSync(geomanDoel, { recursive: true });
+  fs.copyFileSync(path.join(geomanBron, 'leaflet-geoman.js'), path.join(geomanDoel, 'leaflet-geoman.js'));
+  fs.copyFileSync(path.join(geomanBron, 'leaflet-geoman.css'), path.join(geomanDoel, 'leaflet-geoman.css'));
+  console.log('Leaflet-Geoman gekopieerd naar vendor/geoman/.');
+} else {
+  console.warn('Leaflet-Geoman niet gevonden in node_modules, vendor-kopie overgeslagen.');
+}

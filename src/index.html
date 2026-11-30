@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Sponslandschap Lochemse Berg</title>
   <link rel="stylesheet" href="/vendor/leaflet/leaflet.css" />
+  <link rel="stylesheet" href="/vendor/geoman/leaflet-geoman.css" />
   <link rel="stylesheet" href="/src/css/app.css" />
 </head>
 <body>
@@ -39,9 +40,11 @@
           </label>
         </div>
 
-        <div class="lagengroep">
+        <div class="lagengroep" id="eigen-lagen-sectie">
           <h3>Eigen lagen</h3>
-          <p class="placeholder-tekst">Kaarten toevoegen en tekenen komt in een volgende fase.</p>
+          <label class="veld-label" for="tekenlaag-select">Tekenen in laag</label>
+          <select id="tekenlaag-select"></select>
+          <div id="eigen-lagen-lijst"></div>
         </div>
       </section>
 
@@ -52,11 +55,73 @@
     </aside>
 
     <div id="kaart"></div>
+
+    <aside id="infopaneel" hidden>
+      <div class="infopaneel-kop">
+        <h2>Informatie</h2>
+        <button type="button" id="infopaneel-sluiten" class="icoonknop" title="Sluiten">×</button>
+      </div>
+
+      <label class="veld-label" for="infopaneel-titel">Titel</label>
+      <input type="text" id="infopaneel-titel" />
+
+      <label class="veld-label">Tekst</label>
+      <div class="teksteditor-knoppen">
+        <button type="button" data-cmd="bold" title="Vet"><b>V</b></button>
+        <button type="button" data-cmd="italic" title="Cursief"><i>C</i></button>
+        <button type="button" data-cmd="insertUnorderedList" title="Lijst">&bull; Lijst</button>
+        <button type="button" data-cmd="createLink" title="Link">Link</button>
+      </div>
+      <div id="infopaneel-tekst" class="teksteditor-inhoud" contenteditable="true"></div>
+
+      <label class="veld-label">Afbeeldingen</label>
+      <div id="infopaneel-afbeeldingen-lijst" class="afbeeldingen-lijst"></div>
+      <div id="infopaneel-dropzone" class="dropzone" tabindex="0" role="button">Sleep afbeeldingen hierheen of klik om te kiezen</div>
+      <input type="file" id="infopaneel-bestandsinvoer" accept="image/*" multiple hidden />
+
+      <label class="veld-label" for="infopaneel-bron">Bron</label>
+      <input type="text" id="infopaneel-bron" placeholder="bijv. veldwerk groep, Waterschap Rijn en IJssel..." />
+
+      <label class="veld-label">Eigen velden</label>
+      <div id="infopaneel-velden-lijst" class="velden-lijst"></div>
+      <button type="button" id="infopaneel-veld-toevoegen" class="knop-klein">+ Veld toevoegen</button>
+    </aside>
   </main>
 
   <div id="opslaan-melding" class="opslaan-melding" hidden>Opgeslagen</div>
 
+  <div id="lightbox" class="lightbox" hidden>
+    <button type="button" id="lightbox-sluiten" class="lightbox-sluiten" title="Sluiten">×</button>
+    <img id="lightbox-afbeelding" src="" alt="" />
+    <p id="lightbox-bijschrift"></p>
+  </div>
+
+  <div id="laag-modal" class="modal-overlay" hidden>
+    <div class="modal">
+      <h2>Nieuwe laag</h2>
+      <label class="veld-label" for="laag-modal-naam">Naam</label>
+      <input type="text" id="laag-modal-naam" placeholder="bijv. Maatregelen" />
+      <label class="veld-label" for="laag-modal-groep">Groep</label>
+      <input type="text" id="laag-modal-groep" list="groepen-suggesties" placeholder="bijv. Natuur" />
+      <datalist id="groepen-suggesties">
+        <option value="Watersysteem"></option>
+        <option value="Natuur"></option>
+        <option value="Maatregelen"></option>
+      </datalist>
+      <div class="modal-knoppen">
+        <button type="button" id="laag-modal-annuleren" class="knop knop-licht">Annuleren</button>
+        <button type="button" id="laag-modal-aanmaken" class="knop knop-accent">Aanmaken</button>
+      </div>
+    </div>
+  </div>
+
   <script src="/vendor/leaflet/leaflet.js"></script>
+  <script src="/vendor/geoman/leaflet-geoman.js"></script>
+  <script>window.App = {};</script>
+  <script src="/src/js/hulp.js"></script>
+  <script src="/src/js/stijl.js"></script>
+  <script src="/src/js/lagen.js"></script>
+  <script src="/src/js/infopaneel.js"></script>
   <script src="/src/js/app.js"></script>
 </body>
 </html>

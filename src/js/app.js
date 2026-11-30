@@ -1,9 +1,11 @@
-// Sponslandschap Lochemse Berg - hoofdscript van de kaart-app.
-// Fase 1: achtergrondkaarten, lagenpaneel (ondergrond-keuze), hoofdstukkenlijst en opslaan.
+// Sponslandschap Lochemse Berg - hoofdscript: laadt/bewaart project/kaart.json,
+// zet de achtergrondkaart en de hoofdstukkenlijst op, en start lagen.js + infopaneel.js.
 
-// Deze standaardinhoud is een reservekopie van project/kaart.json, voor als er geen
-// lokale server bereikbaar is (bijv. GitHub Pages of de ingepakte zip).
-// Vanaf fase 5 (npm run publiceer) wordt dit vervangen door een gegenereerd data.js.
+window.App = window.App || {};
+
+// Reservekopie van project/kaart.json, voor als er geen lokale server bereikbaar is
+// (bijv. GitHub Pages of de ingepakte zip). Vanaf fase 5 (npm run publiceer) wordt dit
+// vervangen door een gegenereerd data.js.
 const STANDAARD_KAART = {
   versie: 1,
   titel: 'Sponslandschap Lochemse Berg',
@@ -47,27 +49,26 @@ const ACHTERGRONDEN = {
   )
 };
 
-let kaartData = STANDAARD_KAART;
-let bewerkbaar = false;
-let huidigeAchtergrond = null;
 let opslaanTimer = null;
+let huidigeAchtergrond = null;
 
 async function laadKaartData() {
   try {
     const respons = await fetch('/api/kaart', { cache: 'no-store' });
     if (!respons.ok) throw new Error('geen lokale server');
-    kaartData = await respons.json();
-    bewerkbaar = true;
+    App.kaartData = await respons.json();
+    App.bewerkbaar = true;
   } catch (fout) {
-    kaartData = STANDAARD_KAART;
-    bewerkbaar = false;
+    App.kaartData = STANDAARD_KAART;
+    App.bewerkbaar = false;
   }
+  if (!App.kaartData.lagen) App.kaartData.lagen = [];
 }
 
 function toonStatus() {
   const bewerkChip = document.getElementById('bewerk-status');
   const alleenLezenChip = document.getElementById('alleen-lezen-status');
-  if (bewerkbaar) {
+  if (App.bewerkbaar) {
     bewerkChip.hidden = false;
     bewerkChip.textContent = 'Bewerkmodus';
     alleenLezenChip.hidden = true;
@@ -90,29 +91,29 @@ function toonOpslaanMelding() {
   }, 1200);
 }
 
-function slaOp() {
-  if (!bewerkbaar) return;
+App.slaOp = function slaOp() {
+  if (!App.bewerkbaar) return;
   clearTimeout(opslaanTimer);
   opslaanTimer = setTimeout(async () => {
     try {
       const respons = await fetch('/api/kaart', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(kaartData)
+        body: JSON.stringify(App.kaartData)
       });
       if (respons.ok) toonOpslaanMelding();
     } catch (fout) {
       console.error('Opslaan mislukt:', fout);
     }
   }, 600);
-}
+};
 
-function zetAchtergrond(kaart, naam) {
+function zetAchtergrond(naam) {
   if (!ACHTERGRONDEN[naam]) naam = 'brt-kleur';
-  if (huidigeAchtergrond) kaart.removeLayer(huidigeAchtergrond);
+  if (huidigeAchtergrond) App.kaart.removeLayer(huidigeAchtergrond);
   huidigeAchtergrond = ACHTERGRONDEN[naam];
-  huidigeAchtergrond.addTo(kaart);
-  kaartData.ondergrond.actief = naam;
+  huidigeAchtergrond.addTo(App.kaart);
+  App.kaartData.ondergrond.actief = naam;
 
   const radio = document.querySelector(`input[name="ondergrond"][value="${naam}"]`);
   if (radio) radio.checked = true;
@@ -121,7 +122,7 @@ function zetAchtergrond(kaart, naam) {
 function rendeerHoofdstukken() {
   const lijst = document.getElementById('hoofdstukkenlijst');
   lijst.innerHTML = '';
-  for (const hoofdstuk of kaartData.hoofdstukken) {
+  for (const hoofdstuk of App.kaartData.hoofdstukken) {
     const item = document.createElement('li');
     item.textContent = hoofdstuk.titel || '(naamloos hoofdstuk)';
     lijst.appendChild(item);
@@ -132,30 +133,30 @@ async function start() {
   await laadKaartData();
   toonStatus();
 
-  const kaart = L.map('kaart', {
-    center: kaartData.beeld.centrum,
-    zoom: kaartData.beeld.zoom
+  App.kaart = L.map('kaart', {
+    center: App.kaartData.beeld.centrum,
+    zoom: App.kaartData.beeld.zoom
   });
 
-  zetAchtergrond(kaart, kaartData.ondergrond.actief);
+  zetAchtergrond(App.kaartData.ondergrond.actief);
   rendeerHoofdstukken();
 
   document.querySelectorAll('input[name="ondergrond"]').forEach((radio) => {
     radio.addEventListener('change', (e) => {
-      if (e.target.checked) {
-        zetAchtergrond(kaart, e.target.value);
-        slaOp();
-      }
+      if (e.target.checked) { zetAchtergrond(e.target.value); App.slaOp(); }
     });
   });
 
-  kaart.on('moveend', () => {
-    kaartData.beeld = {
-      centrum: [kaart.getCenter().lat, kaart.getCenter().lng],
-      zoom: kaart.getZoom()
+  App.kaart.on('moveend', () => {
+    App.kaartData.beeld = {
+      centrum: [App.kaart.getCenter().lat, App.kaart.getCenter().lng],
+      zoom: App.kaart.getZoom()
     };
-    slaOp();
+    App.slaOp();
   });
+
+  App.infopaneel.init();
+  App.lagen.init();
 }
 
 start();
