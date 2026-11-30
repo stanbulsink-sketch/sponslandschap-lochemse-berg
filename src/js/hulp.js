@@ -41,7 +41,7 @@ function verkleinAfbeeldingNaarDataUrl(bestand) {
 
 // Upload een (al verkleinde) data-URL naar project/media/ via de bewerkserver en geeft het webpad terug.
 async function uploadNaarMedia(dataUrl, bestandsnaam) {
-  const respons = await fetch('/api/media', {
+  const respons = await fetch('api/media', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ bestandsnaam, dataUrl })

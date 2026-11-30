@@ -9,8 +9,8 @@
 
   async function laadPdfJs() {
     if (pdfjsLib) return pdfjsLib;
-    pdfjsLib = await import('/vendor/pdfjs/pdf.min.mjs');
-    pdfjsLib.GlobalWorkerOptions.workerSrc = '/vendor/pdfjs/pdf.worker.min.mjs';
+    pdfjsLib = await import('vendor/pdfjs/pdf.min.mjs');
+    pdfjsLib.GlobalWorkerOptions.workerSrc = 'vendor/pdfjs/pdf.worker.min.mjs';
     return pdfjsLib;
   }
 

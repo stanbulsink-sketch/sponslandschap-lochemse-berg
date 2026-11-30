@@ -1,0 +1,26 @@
+name: Maak release-zip
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: node scripts/bouw-dist.js
+      - run: node scripts/maak-reserve.js
+      - run: node scripts/maak-zip.js
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: lochemse-berg-kaart.zip

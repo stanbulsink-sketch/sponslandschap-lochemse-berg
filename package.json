@@ -5,7 +5,9 @@
   "private": true,
   "scripts": {
     "bewerk": "node server/bewerk-server.js",
-    "postinstall": "node scripts/kopieer-vendor.js"
+    "postinstall": "node scripts/kopieer-vendor.js",
+    "bouw": "node scripts/bouw-dist.js",
+    "publiceer": "node scripts/publiceer.js"
   },
   "dependencies": {
     "express": "^4.19.2"
@@ -14,6 +16,7 @@
     "@geoman-io/leaflet-geoman-free": "^2.20.8",
     "leaflet": "^1.9.4",
     "pdfjs-dist": "^6.5.438",
+    "playwright": "^1.65.1",
     "proj4": "^2.23.0",
     "shpjs": "^6.2.0"
   }

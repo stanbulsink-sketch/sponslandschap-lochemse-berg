@@ -67,7 +67,7 @@ app.post('/api/media', (req, res) => {
       res.status(500).json({ fout: 'Kan afbeelding niet opslaan: ' + fout.message });
       return;
     }
-    res.json({ pad: '/project/media/' + bestand });
+    res.json({ pad: 'project/media/' + bestand });
   });
 });
 

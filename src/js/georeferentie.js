@@ -510,7 +510,7 @@ class GeoreferentieLaag extends L.Layer {
 
       async function naarMediaPad() {
         const dataUrl = bron instanceof Blob ? await blobNaarDataUrl(bron) : bron;
-        const respons = await fetch('/api/media', {
+        const respons = await fetch('api/media', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ bestandsnaam: bronBestandsnaam || 'afbeelding.png', dataUrl })
@@ -561,7 +561,7 @@ class GeoreferentieLaag extends L.Layer {
     async plaatsDirect(bron, hoekpunten, { naam, groep, bronBestandsnaam } = {}) {
       const dataUrl = bron instanceof Blob ? await blobNaarDataUrl(bron) : bron;
       const { breedte, hoogte } = await afbeeldingsAfmetingen(dataUrl);
-      const respons = await fetch('/api/media', {
+      const respons = await fetch('api/media', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ bestandsnaam: bronBestandsnaam || 'afbeelding.png', dataUrl })

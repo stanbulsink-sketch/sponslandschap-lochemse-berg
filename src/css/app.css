@@ -1078,3 +1078,22 @@ body.presentatie-actief #infopaneel {
     padding: 1rem 1.5rem;
   }
 }
+
+/* --- Offline-melding (geen internet, bijv. bij de losse zip) --- */
+
+.offline-melding[hidden] {
+  display: none;
+}
+
+.offline-melding {
+  background: var(--accent);
+  color: var(--hoofdkleur-donker);
+  font-weight: 600;
+  font-size: 15px;
+  text-align: center;
+  padding: 0.5rem 1rem;
+}
+
+body.presentatie-actief .offline-melding {
+  display: none;
+}

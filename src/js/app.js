@@ -53,8 +53,16 @@ let opslaanTimer = null;
 let huidigeAchtergrond = null;
 
 async function laadKaartData() {
+  // Op de gepubliceerde website en in de losse zip staat de inhoud al klaar in data.js
+  // (door scripts/bouw-dist.js gegenereerd uit project/kaart.json) - geen server nodig.
+  if (window.KAART_DATA) {
+    App.kaartData = window.KAART_DATA;
+    App.bewerkbaar = false;
+    if (!App.kaartData.lagen) App.kaartData.lagen = [];
+    return;
+  }
   try {
-    const respons = await fetch('/api/kaart', { cache: 'no-store' });
+    const respons = await fetch('api/kaart', { cache: 'no-store' });
     if (!respons.ok) throw new Error('geen lokale server');
     App.kaartData = await respons.json();
     App.bewerkbaar = true;
@@ -98,7 +106,7 @@ App.slaOp = function slaOp() {
   clearTimeout(opslaanTimer);
   opslaanTimer = setTimeout(async () => {
     try {
-      const respons = await fetch('/api/kaart', {
+      const respons = await fetch('api/kaart', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(App.kaartData)
@@ -110,10 +118,21 @@ App.slaOp = function slaOp() {
   }, 600);
 };
 
+// Toont een melding als de achtergrondkaart niet kan laden (geen internet, bijv. bij de
+// losse zip), zonder de eigen lagen te verbergen - die staan los van de achtergrondkaart.
+function koppelOfflineDetectie(laag) {
+  if (laag._offlineDetectieGekoppeld) return;
+  laag._offlineDetectieGekoppeld = true;
+  const melding = document.getElementById('offline-melding');
+  laag.on('tileerror', () => { melding.hidden = false; });
+  laag.on('tileload', () => { melding.hidden = true; });
+}
+
 function zetAchtergrond(naam) {
   if (!ACHTERGRONDEN[naam]) naam = 'brt-kleur';
   if (huidigeAchtergrond) App.kaart.removeLayer(huidigeAchtergrond);
   huidigeAchtergrond = ACHTERGRONDEN[naam];
+  koppelOfflineDetectie(huidigeAchtergrond);
   huidigeAchtergrond.addTo(App.kaart);
   App.kaartData.ondergrond.actief = naam;
 
