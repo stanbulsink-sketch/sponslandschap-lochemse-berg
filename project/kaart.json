@@ -1,0 +1,22 @@
+{
+  "versie": 1,
+  "titel": "Sponslandschap Lochemse Berg",
+  "beeld": {
+    "centrum": [52.1417671, 6.4284834],
+    "zoom": 15
+  },
+  "ondergrond": {
+    "actief": "brt-kleur"
+  },
+  "lagen": [],
+  "hoofdstukken": [
+    {
+      "id": "hoofdstuk-1",
+      "titel": "Voorbeeldhoofdstuk",
+      "tekst": "",
+      "afbeelding": null,
+      "beeld": null,
+      "zichtbareLagen": null
+    }
+  ]
+}

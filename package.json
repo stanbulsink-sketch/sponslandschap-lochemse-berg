@@ -1,0 +1,16 @@
+{
+  "name": "sponslandschap-lochemse-berg",
+  "version": "0.1.0",
+  "description": "Interactieve kaart met ingebouwde editor voor het sponslandschap-onderzoek Lochemse Berg",
+  "private": true,
+  "scripts": {
+    "bewerk": "node server/bewerk-server.js",
+    "postinstall": "node scripts/kopieer-vendor.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  },
+  "devDependencies": {
+    "leaflet": "^1.9.4"
+  }
+}

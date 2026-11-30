@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sponslandschap Lochemse Berg</title>
+  <link rel="stylesheet" href="/vendor/leaflet/leaflet.css" />
+  <link rel="stylesheet" href="/src/css/app.css" />
+</head>
+<body>
+  <header id="kopbalk">
+    <h1>Sponslandschap Lochemse Berg</h1>
+    <nav id="kopbalk-knoppen">
+      <button type="button" class="knop" disabled title="Komt in een latere fase">Presenteren</button>
+      <button type="button" class="knop" disabled title="Komt in een latere fase">Downloads</button>
+      <span id="bewerk-status" class="status-chip" hidden></span>
+      <span id="alleen-lezen-status" class="status-chip" hidden>Alleen-lezen</span>
+    </nav>
+  </header>
+
+  <main id="inhoud">
+    <aside id="zijpaneel">
+      <section id="lagenpaneel">
+        <h2>Lagen</h2>
+
+        <div class="lagengroep">
+          <h3>Ondergrond</h3>
+          <label class="ondergrond-optie">
+            <input type="radio" name="ondergrond" value="luchtfoto" />
+            Luchtfoto (actueel)
+          </label>
+          <label class="ondergrond-optie">
+            <input type="radio" name="ondergrond" value="brt-kleur" />
+            BRT-Achtergrondkaart (kleur)
+          </label>
+          <label class="ondergrond-optie">
+            <input type="radio" name="ondergrond" value="brt-grijs" />
+            BRT-Achtergrondkaart (grijs)
+          </label>
+        </div>
+
+        <div class="lagengroep">
+          <h3>Eigen lagen</h3>
+          <p class="placeholder-tekst">Kaarten toevoegen en tekenen komt in een volgende fase.</p>
+        </div>
+      </section>
+
+      <section id="hoofdstukkenpaneel">
+        <h2>Hoofdstukken</h2>
+        <ol id="hoofdstukkenlijst"></ol>
+      </section>
+    </aside>
+
+    <div id="kaart"></div>
+  </main>
+
+  <div id="opslaan-melding" class="opslaan-melding" hidden>Opgeslagen</div>
+
+  <script src="/vendor/leaflet/leaflet.js"></script>
+  <script src="/src/js/app.js"></script>
+</body>
+</html>
